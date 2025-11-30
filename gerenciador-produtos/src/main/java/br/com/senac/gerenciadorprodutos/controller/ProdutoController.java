@@ -11,19 +11,19 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/produtos")
-@CrossOrigin(origins = "*") // Permite que o React (em outra porta) acesse a API
+@CrossOrigin(origins = "*")
 public class ProdutoController {
 
     @Autowired
     private ProdutoRepository repository;
 
-    // 1. Listar todos
+    // 1 - lista todos
     @GetMapping
     public List<Produto> listarTodos() {
         return repository.findAll();
     }
 
-    // 2. Buscar por ID (para editar)
+    // 2 - busca por ID (para poder editar)
     @GetMapping("/{id}")
     public ResponseEntity<Produto> buscarPorId(@PathVariable Long id) {
         return repository.findById(id)
@@ -31,14 +31,14 @@ public class ProdutoController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // 3. Cadastrar
+    // 3 - faz o cadastro
     @PostMapping
     public Produto cadastrar(@RequestBody @Valid Produto produto) {
-        produto.setId(null); // Garante criação de novo registro
+        produto.setId(null);
         return repository.save(produto);
     }
 
-    // 4. Alterar
+    // 4 - alteração
     @PutMapping("/{id}")
     public ResponseEntity<Produto> alterar(@PathVariable Long id, @RequestBody @Valid Produto produtoAtualizado) {
         return repository.findById(id)
@@ -53,7 +53,7 @@ public class ProdutoController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // 5. Excluir
+    // 5 - excluir
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(@PathVariable Long id) {
         if (repository.existsById(id)) {

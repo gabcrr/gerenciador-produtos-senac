@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estoque</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container py-5">
+        
+        <div class="card border-0 shadow mb-5 rounded-4 overflow-hidden">
+            <div class="card-body p-5 text-center text-white header-gradient">
+                <h1 class="fw-bold mb-2">Controle de Estoque</h1>
+            </div>
+        </div>
+
+        <div id="alerta-container"></div>
+
+        <div id="tela-lista">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="text-secondary fw-bold m-0">Produtos Disponíveis</h3>
+                <button class="btn btn-success btn-lg px-4 shadow-sm rounded-pill" onclick="abrirFormulario()">
+                    + Novo Produto
+                </button>
+            </div>
+
+            <div class="row g-4" id="lista-produtos">
+                </div>
+            
+            <div id="msg-vazio" class="col-12 d-none">
+                <div class="alert alert-light text-center p-5 shadow-sm rounded-4 border-0">
+                    <h4 class="fw-light text-muted">Nenhum produto encontrado</h4>
+                    <p class="text-muted small">Cadastre o primeiro item para começar.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="tela-formulario" class="d-none">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow rounded-4 overflow-hidden">
+                        <div class="card-header bg-white border-bottom pt-4 px-4">
+                            <h4 class="fw-bold text-success" id="titulo-formulario">Cadastrar Produto</h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <form id="form-produto">
+                                <input type="hidden" id="prod-id">
+                                <div class="row g-3">
+                                    <div class="col-md-8">
+                                        <label class="form-label fw-bold small text-secondary">Nome</label>
+                                        <input type="text" class="form-control bg-light border-0" id="prod-nome">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-bold small text-secondary">Fabricante</label>
+                                        <input type="text" class="form-control bg-light border-0" id="prod-fabricante">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold small text-secondary">Preço (R$)</label>
+                                        <input type="number" step="0.01" class="form-control bg-light border-0" id="prod-preco">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold small text-secondary">Quantidade</label>
+                                        <input type="number" class="form-control bg-light border-0" id="prod-quantidade">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-bold small text-secondary">Descrição</label>
+                                        <textarea class="form-control bg-light border-0" rows="4" id="prod-descricao"></textarea>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-end gap-2 mt-4">
+                                    <button type="button" class="btn btn-light rounded-pill px-4" onclick="mostrarTelaLista()">Cancelar</button>
+                                    <button type="submit" class="btn btn-success rounded-pill px-5">Salvar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="modal-backdrop" class="align-items-center justify-content-center">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 shadow rounded-4 p-3 bg-white">
+                <div class="modal-body text-center">
+                    <h5 class="fw-bold mb-3">Excluir Item?</h5>
+                    
+                    <div class="alert alert-danger py-2 mb-3">
+                        <strong>ID: <span id="modal-id-display"></span></strong><br/>
+                        <span id="modal-nome-display"></span>
+                    </div>
+
+                    <p class="text-muted small mb-4">Essa ação não poderá ser desfeita.</p>
+                    
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button class="btn btn-light flex-grow-1 rounded-3" onclick="fecharModal()">Cancelar</button>
+                        <button class="btn btn-danger flex-grow-1 rounded-3" onclick="confirmarExclusao()">Sim, Excluir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-12">
+                    <p class="mb-0 fw-bold fs-nome">
+                        Nicolas Rodrigues / Gabriel Carreiro
+                    </p>
+                    <p class="mb-0 opacity-75 fs-turma">
+                        Turma 4B Noturno &bull; 2025
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

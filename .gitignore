@@ -1,0 +1,18 @@
+# Ignorar pastas da IDE
+.idea/
+*.iml
+.vscode/
+
+# Ignorar compilados do Java
+target/
+*.class
+
+# Ignorar logs
+*.log
+
+# Ignorar banco de dados em arquivo (se houver)
+*.db
+
+# Ignorar arquivos do sistema operacional
+.DS_Store
+Thumbs.db
